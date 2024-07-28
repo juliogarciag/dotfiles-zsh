@@ -16,6 +16,16 @@ function cdp() {
   cd "$PROJECTS_DIR/$argv"
 }
 
+function cdtop() {
+  local git_root
+  git_root=$(git rev-parse --show-toplevel 2> /dev/null)
+  if [[ -n $git_root ]]; then
+      cd "$git_root"
+  else
+      echo "Not inside a git repository."
+  fi
+}
+
 function rm() {
   command rm -i $argv
 }
@@ -42,7 +52,7 @@ function finder() {
 }
 
 function configme() {
-  git config --global user.email "julio.garcia@hey.com"
+  git config --global user.email "julioggonz@gmail.com"
   git config --global user.name "juliogarciag"
   git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
 }
@@ -58,6 +68,7 @@ function gacp() {
   git push -u origin $branch
 }
 
+# Used for prompt in custom theme
 function short_pwd {
   echo $PWD | sed "s:${HOME}:~:" | sed "s:/\(.\)[^/]*:/\1:g" | sed "s:/[^/]*$:/$(basename $PWD):"
 }
