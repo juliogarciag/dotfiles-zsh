@@ -26,10 +26,6 @@ function cdtop() {
   fi
 }
 
-function rm() {
-  command rm -i $argv
-}
-
 function rm!() {
   command rm $argv
 }
